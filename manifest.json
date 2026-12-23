@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Chat Below",
+  "version": "1.0.0",
+  "description": "Fullscreen layout for YouTube livestreams with the video on top and the live chat underneath. Toggle with Alt+C or the button in the player.",
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
