@@ -17,11 +17,12 @@ Chrome, Edge, Brave:
 
 - `Alt+C` toggles the layout. There is also a button for it in the player controls, left of the settings gear.
 - `Esc` or `Alt+C` again goes back to the normal page.
+- Drag the line between the video and the chat to resize. The height is remembered. Double-click the line to reset it.
 - Works from both default and theater view.
 - Does nothing on videos without a chat.
 
 ## Notes
 
-- The video takes the full width at 16:9, capped at 70% of the screen height. Change `--ycb-video-h` in `content.css` if you want a different split.
+- By default the video takes the full width at 16:9, capped at 70% of the screen height.
 - `Alt+C` is ignored while the chat box has focus, because the chat is a separate frame. Click the video first, or use the button.
 - If YouTube changes its page structure the selectors in `content.css` may need updating.

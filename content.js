@@ -83,6 +83,68 @@
     controls.insertBefore(btn, controls.firstChild);
   }
 
+  // --- draggable divider between video and chat ---
+
+  const HEIGHT_KEY = 'ycb-video-h';
+  const MIN_VIDEO = 120;
+  const MIN_CHAT = 150;
+
+  // stored as a share of the viewport height so it carries over between window sizes
+  function setHeight(ratio) {
+    ROOT.style.setProperty('--ycb-video-h', (ratio * 100).toFixed(2) + 'vh');
+  }
+
+  const saved = parseFloat(localStorage.getItem(HEIGHT_KEY));
+  if (saved > 0 && saved < 1) setHeight(saved);
+
+  const handle = document.createElement('div');
+  handle.className = 'ycb-handle';
+  handle.title = 'Drag to resize, double-click to reset';
+  document.body.appendChild(handle);
+
+  let dragging = false;
+  let ratio = null;
+  let queued = false;
+
+  handle.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    dragging = true;
+    handle.setPointerCapture(e.pointerId);
+    ROOT.classList.add('ycb-dragging');
+    e.preventDefault();
+  });
+
+  handle.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const max = Math.max(MIN_VIDEO, window.innerHeight - MIN_CHAT);
+    const px = Math.min(max, Math.max(MIN_VIDEO, e.clientY));
+    ratio = px / window.innerHeight;
+    setHeight(ratio);
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      window.dispatchEvent(new Event('resize'));
+    });
+  });
+
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false;
+    ROOT.classList.remove('ycb-dragging');
+    if (ratio !== null) localStorage.setItem(HEIGHT_KEY, ratio.toFixed(4));
+    window.dispatchEvent(new Event('resize'));
+  }
+  handle.addEventListener('pointerup', endDrag);
+  handle.addEventListener('pointercancel', endDrag);
+
+  handle.addEventListener('dblclick', () => {
+    ratio = null;
+    localStorage.removeItem(HEIGHT_KEY);
+    ROOT.style.removeProperty('--ycb-video-h');
+    window.dispatchEvent(new Event('resize'));
+  });
+
   // SPA navigation + late-rendered chat/controls
   document.addEventListener('yt-navigate-finish', () => {
     ensureButton();
