@@ -6,7 +6,7 @@ Text to paste into the Developer Dashboard. Upload `dist/youtube-chat-below-<ver
 
 **Name** (comes from `manifest.json`)
 
-YouTube Chat Below
+Chat Below for YouTube
 
 **Summary** (comes from the manifest description, 132 characters max)
 
@@ -14,7 +14,7 @@ Puts the YouTube live chat under the video in fullscreen. Alt+C or the player bu
 
 **Description**
 
-YouTube Chat Below stacks the live chat under the video instead of beside it or on top of it.
+Chat Below for YouTube stacks the live chat under the video instead of beside it or on top of it.
 
 It is made for vertical monitors and narrow windows, where normal fullscreen leaves the video small and most of the screen black, and for anyone who wants to follow chat without it covering the picture.
 

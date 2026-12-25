@@ -1,4 +1,4 @@
-# YouTube Chat Below
+# Chat Below for YouTube
 
 Browser extension that puts the YouTube live chat under the video instead of beside it. Made for vertical monitors, where fullscreen leaves the video tiny and most of the screen black.
 
