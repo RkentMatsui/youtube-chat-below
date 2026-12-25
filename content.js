@@ -69,7 +69,17 @@
     btn.setAttribute('aria-label', 'Chat below video');
     const NS = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('viewBox', '0 0 36 36');
+    svg.setAttribute('fill', 'none');
+    // newer player groups its buttons in pills and sizes icons at a fixed 24px
+    const pill = controls.querySelector('.ytp-right-controls-left');
+    if (pill) {
+      btn.classList.add('ycb-pill');
+      svg.setAttribute('viewBox', '6 6 24 24');
+      svg.setAttribute('width', '24');
+      svg.setAttribute('height', '24');
+    } else {
+      svg.setAttribute('viewBox', '0 0 36 36');
+    }
     const path = document.createElementNS(NS, 'path');
     path.setAttribute('d', 'M9 8h18v9H9zM9 19h18v9H9zm3 3v1h12v-1zm0 2.5v1h8v-1z');
     path.setAttribute('fill', 'currentColor');
@@ -80,7 +90,8 @@
       e.stopPropagation();
       toggle();
     });
-    controls.insertBefore(btn, controls.firstChild);
+    const parent = pill || controls;
+    parent.insertBefore(btn, parent.firstChild);
   }
 
   // --- draggable divider between video and chat ---
