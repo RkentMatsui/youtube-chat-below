@@ -50,10 +50,10 @@ English
 **Graphics**
 
 - Store icon: `icons/icon128.png`
-- Screenshots (still needed, 1280x800 or 640x400, at least one):
-  1. The chat-below layout on a livestream.
-  2. The divider being dragged, showing the blue line.
-  3. The player button in the control bar.
+- Screenshots (1280x800, in `store/screenshots/`, upload in this order):
+  1. `1-chat-below.png`: the chat-below layout on a livestream.
+  2. `2-resize-divider.png`: the divider being dragged, showing the blue line.
+  3. `3-player-button.png`: the player button in the control bar.
 
 ## Privacy practices tab
 
